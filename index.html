@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لياقتي | تمارين رياضية شاملة</title>
+  <meta name="description" content="موقع تمارين رياضية شامل مع شرح مفصل لكل تمرين وخطط تدريب جاهزة.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+/* ===== Theme variables (values are overwritten from config.json at load) ===== */
+:root {
+  --primary: #ff5a1f;
+  --primary-dark: #d9400c;
+  --accent: #22d3ee;
+  --background: #0b0d12;
+  --surface: #151922;
+  --text: #f3f4f6;
+  --muted: #9aa3b2;
+  --radius: 18px;
+  --font: 'Cairo', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
+
+.container { width: min(1140px, 92%); margin-inline: auto; }
+.section { padding: 90px 0; }
+.section-title {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 900;
+  margin-bottom: 36px;
+  position: relative;
+  display: inline-block;
+}
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--primary);
+  margin-top: 10px;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  position: fixed;
+  top: 0; inset-inline: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 6%;
+  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--background) 75%, transparent);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.logo { font-weight: 900; font-size: 1.5rem; color: var(--primary); }
+.nav-links { display: flex; gap: 22px; }
+.nav-links a { color: var(--muted); font-weight: 600; transition: color .2s; }
+.nav-links a:hover { color: var(--text); }
+
+/* ===== Hero ===== */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 120px 6% 60px;
+  background:
+    radial-gradient(900px 500px at 80% 10%, color-mix(in srgb, var(--primary) 35%, transparent), transparent 70%),
+    radial-gradient(700px 500px at 10% 90%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    var(--background);
+}
+.hero-content { max-width: 760px; animation: rise .9s ease both; }
+.badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: .9rem;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+.hero-tagline { font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--muted); margin-bottom: 34px; }
+.hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-family: inherit;
+  font-size: 1rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 10px 30px -10px var(--primary);
+}
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-ghost { border-color: rgba(255,255,255,.18); color: var(--text); }
+.btn-ghost:hover { border-color: var(--primary); }
+.btn-block { width: 100%; }
+
+/* ===== Places ===== */
+.places-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+.place-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: calc(var(--radius) + 4px);
+  padding: 40px 32px;
+  cursor: pointer;
+  transition: transform .25s, border-color .25s;
+}
+.place-card::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 25%, transparent), transparent 60%);
+  opacity: 0; transition: opacity .3s;
+}
+.place-card:hover { transform: translateY(-6px); border-color: var(--primary); }
+.place-card:hover::before { opacity: 1; }
+.place-card > * { position: relative; }
+.place-card .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+.place-card h3 { font-size: 1.6rem; font-weight: 900; margin-bottom: 6px; }
+.place-card p { color: var(--muted); }
+
+/* ===== Categories ===== */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 18px;
+}
+.category-card {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: var(--radius);
+  padding: 28px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .25s, border-color .25s;
+}
+.category-card:hover { transform: translateY(-6px); border-color: var(--primary); }
+.category-card .icon { font-size: 2.2rem; display: block; margin-bottom: 10px; }
+.category-card h3 { font-size: 1.1rem; }
+.category-card small { color: var(--muted); }
+
+/* ===== Exercises toolbar ===== */
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; align-items: center; }
+.input {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.1);
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  min-width: 200px;
+}
+.input:focus { border-color: var(--primary); }
+#search { flex: 1 1 260px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; }
+.chip {
+  font-family: inherit;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 600;
+}
+.chip.active, .chip:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* ===== Exercise cards ===== */
+.exercises-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 22px;
+}
+.exercise-card {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s;
+}
+.exercise-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px -20px var(--primary); }
+.exercise-thumb {
+  height: 170px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 40%, var(--surface)), var(--surface));
+  display: grid;
+  place-items: center;
+  font-size: 3.2rem;
+}
+.exercise-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.exercise-body { padding: 18px 20px 22px; }
+.exercise-body h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.tag {
+  font-size: .78rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+  color: var(--muted);
+}
+.tag.place-home { color: #34d399; }
+.tag.place-gym { color: var(--accent); }
+.tag.diff-مبتدئ { color: #34d399; }
+.tag.diff-متوسط { color: #fbbf24; }
+.tag.diff-متقدم { color: var(--primary); }
+.empty-state { text-align: center; color: var(--muted); padding: 40px 0; }
+
+/* ===== Plans ===== */
+.plans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+.plan-card {
+  background: linear-gradient(160deg, var(--surface), color-mix(in srgb, var(--primary) 10%, var(--surface)));
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: var(--radius);
+  padding: 30px 26px;
+}
+.plan-card h3 { font-size: 1.4rem; margin-bottom: 8px; }
+.plan-card p { color: var(--muted); margin-bottom: 14px; }
+.plan-card ul { list-style: none; margin-top: 10px; }
+.plan-card li::before { content: "✓ "; color: var(--primary); font-weight: 900; }
+.plan-card li { margin-bottom: 4px; font-size: .95rem; }
+
+/* ===== Pricing ===== */
+.pricing-card {
+  max-width: 480px;
+  margin-inline: auto;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+  border-radius: calc(var(--radius) + 6px);
+  padding: 44px 32px;
+  box-shadow: 0 30px 60px -30px var(--primary);
+}
+.pricing-card h2 { font-size: 1.6rem; margin-bottom: 14px; }
+.price { font-size: 3.4rem; font-weight: 900; color: var(--primary); margin-bottom: 20px; }
+.price small { font-size: 1rem; color: var(--muted); }
+.features { list-style: none; margin-bottom: 28px; text-align: right; display: inline-block; }
+.features li { margin-bottom: 8px; }
+.features li::before { content: "✓ "; color: var(--accent); font-weight: 900; }
+
+/* ===== Contact & footer ===== */
+.contact-box { text-align: center; }
+.contact-box a { color: var(--primary); font-weight: 700; }
+.footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  border-top: 1px solid rgba(255,255,255,.06);
+  font-size: .9rem;
+}
+
+/* ===== Modal ===== */
+.modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.7); backdrop-filter: blur(4px); }
+.modal-card {
+  position: relative;
+  width: min(640px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 34px 30px;
+  border: 1px solid rgba(255,255,255,.08);
+  animation: rise .3s ease both;
+}
+.modal-close {
+  position: absolute;
+  top: 14px; inset-inline-start: 14px;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,.08);
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.modal-card h2 { font-size: 1.7rem; margin-bottom: 10px; padding-inline-end: 40px; }
+.modal-card h4 { margin: 22px 0 8px; color: var(--primary); }
+.modal-card ol { padding-inline-start: 22px; }
+.modal-card ol li { margin-bottom: 6px; }
+.modal-card .tip {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-inline-start: 3px solid var(--accent);
+}
+.modal-card .sets { font-weight: 700; color: var(--accent); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .section { padding: 64px 0; }
+}
+
+/* ===== Demo video (stick-figure) ===== */
+.demo { position: relative; height: 240px; border-radius: 14px; border: 1px solid rgba(255,255,255,.06);
+  background: color-mix(in srgb, var(--background) 60%, var(--surface)); overflow: hidden; display: grid; place-items: center; }
+.demo-svg { width: 100%; height: 100%; }
+.demo-lock { text-align: center; padding: 16px; display: grid; gap: 10px; justify-items: center; }
+.demo-lock p { color: var(--muted); }
+.demo-form { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.demo-form .input { min-width: 170px; }
+#demo-err { color: #f87171; min-height: 1em; }
+.demo-note { display: block; margin-top: 8px; color: var(--muted); font-size: .85rem; }
+
+.demo:has(.demo-video) { height: auto; display: block; background: #000; }
+.demo-video { width: 100%; display: block; background: #000; border-radius: 14px; }
+
+.paywall { text-align: center; display: grid; gap: 14px; justify-items: center; padding: 10px 0 4px; }
+.paywall h2 { padding-inline-end: 0; margin: 0; }
+.paywall-icon { font-size: 2.6rem; }
+.paywall-msg { color: var(--muted); }
+.paywall-price { font-size: 2.6rem; font-weight: 900; color: var(--primary); }
+.paywall-price small { font-size: 1rem; color: var(--muted); }
+.paywall .btn-block { max-width: 320px; }
+.paywall-code { width: 100%; max-width: 320px; color: var(--muted); }
+.paywall-code summary { cursor: pointer; padding: 8px; }
+.paywall-code .demo-form { margin-top: 10px; }
+
+</style>
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <a href="#" class="logo" id="logo">لياقتي</a>
+    <nav class="nav-links">
+      <a href="#places">الأماكن</a>
+      <a href="#categories">الفئات</a>
+      <a href="#exercises">التمارين</a>
+      <a href="#plans">الخطط</a>
+      <a href="#pricing">الاشتراك</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <span class="badge">برنامج تدريب متكامل</span>
+      <h1 id="hero-title">لياقتي</h1>
+      <p id="hero-tagline" class="hero-tagline"></p>
+      <div class="hero-actions">
+        <a href="#exercises" class="btn btn-primary">ابدأ التمارين</a>
+        <a href="#plans" class="btn btn-ghost">اختر خطتك</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="places">
+    <div class="container">
+      <h2 class="section-title">اختر مكان التمرين</h2>
+      <div class="places-grid">
+        <div class="place-card" data-place="home">
+          <span class="icon">🏠</span>
+          <h3>تمارين البيت</h3>
+          <p>بدون معدات، تقدر تسويها في أي مكان</p>
+        </div>
+        <div class="place-card" data-place="gym">
+          <span class="icon">🏋️‍♂️</span>
+          <h3>تمارين النادي</h3>
+          <p>أجهزة وأوزان لبناء القوة والكتلة</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="container">
+      <h2 class="section-title">اختر الفئة</h2>
+      <div class="categories-grid" id="categories-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="exercises">
+    <div class="container">
+      <h2 class="section-title">مكتبة التمارين</h2>
+      <div class="toolbar">
+        <input type="search" id="search" class="input" placeholder="ابحث عن تمرين...">
+        <select id="place-filter" class="input">
+          <option value="">البيت والنادي</option>
+          <option value="home">في البيت</option>
+          <option value="gym">في النادي</option>
+        </select>
+        <select id="difficulty-filter" class="input">
+          <option value="">كل المستويات</option>
+          <option value="مبتدئ">مبتدئ</option>
+          <option value="متوسط">متوسط</option>
+          <option value="متقدم">متقدم</option>
+        </select>
+        <div class="chips" id="category-chips"></div>
+      </div>
+      <div class="exercises-grid" id="exercises-grid"></div>
+      <p class="empty-state" id="empty-state" hidden>لا توجد نتائج مطابقة.</p>
+    </div>
+  </section>
+
+  <section class="section" id="plans">
+    <div class="container">
+      <h2 class="section-title">خطط التدريب</h2>
+      <div class="plans-grid" id="plans-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="pricing-card">
+        <h2 id="price-title">الوصول الكامل</h2>
+        <div class="price"><span id="price-value"></span> <small id="price-currency"></small></div>
+        <ul class="features">
+          <li>جميع التمارين مع الشرح والنصائح</li>
+          <li>خطط تدريب جاهزة لكل الأهداف</li>
+          <li>تحديثات مجانية مدى الحياة</li>
+        </ul>
+        <a href="#" id="buy-btn" class="btn btn-primary btn-block">احصل على الوصول الكامل</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container contact-box">
+      <h2 class="section-title">تواصل معنا</h2>
+      <p>لأي استفسار راسلنا على <a id="contact-email" href="#"></a></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p id="footer-text"></p>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" id="modal-content"></div>
+  </div>
+
+  <script>window.SITE_DATA=[{"site": {"name": "لياقتي", "tagline": "تمارين شاملة تبني جسمك خطوة بخطوة", "language": "ar", "direction": "rtl", "currency": "ريال", "price": 99, "buy_button_text": "احصل على الوصول الكامل", "buy_button_url": "#", "contact_email": "info@example.com", "footer_text": "جميع الحقوق محفوظة © 2026"}, "theme": {"primary": "#ff5a1f", "primary_dark": "#d9400c", "accent": "#22d3ee", "background": "#0b0d12", "surface": "#151922", "text": "#f3f4f6", "muted": "#9aa3b2", "radius": "18px", "font_family": "'Cairo', 'Tajawal', system-ui, sans-serif"}, "sections": {"hero": true, "categories": true, "exercises": true, "plans": true, "pricing": true, "contact": true, "places": true}, "hero_image": "assets/hero.jpg", "members": {"enabled": false, "access_code": "LIYAQA-2026", "locked_message": "الفيديو التوضيحي متاح للمشتركين فقط"}},{"categories": [{"id": "chest", "name": "الصدر", "icon": "💪"}, {"id": "back", "name": "الظهر", "icon": "🏋️"}, {"id": "legs", "name": "الأرجل", "icon": "🦵"}, {"id": "shoulders", "name": "الأكتاف", "icon": "🎯"}, {"id": "arms", "name": "الذراعين", "icon": "💥"}, {"id": "core", "name": "البطن", "icon": "🔥"}, {"id": "cardio", "name": "كارديو", "icon": "❤️"}], "exercises": [{"id": "pushup", "name": "تمرين الضغط", "category": "chest", "difficulty": "مبتدئ", "equipment": "بدون معدات", "muscles": ["الصدر", "الترايسبس", "الكتف الأمامي"], "image": "", "steps": ["ضع يديك على الأرض بعرض الكتفين.", "حافظ على جسمك مستقيماً من الرأس للكعبين.", "انزل بصدرك ببطء حتى يقترب من الأرض.", "ادفع للأعلى حتى تعود الذراعان مفرودتين."], "tips": "حافظ على شد البطن وعدم تقوس الظهر.", "sets": "3 × 10-15", "video": "videos/pushup.mp4", "place": "home"}, {"id": "bench-press", "name": "ضغط البنش", "category": "chest", "difficulty": "متوسط", "equipment": "بار وبنش", "muscles": ["الصدر", "الترايسبس"], "image": "", "steps": ["استلقِ على البنش وأمسك البار بعرض أكبر قليلاً من الكتفين.", "أنزل البار ببطء إلى منتصف الصدر.", "ادفع البار للأعلى حتى تفرد الذراعين."], "tips": "ثبّت كتفيك على البنش ولا ترفع مؤخرتك عنه.", "sets": "4 × 8-10", "video": "videos/bench-press.mp4", "place": "gym"}, {"id": "pullup", "name": "العقلة", "category": "back", "difficulty": "متوسط", "equipment": "عقلة", "muscles": ["الظهر العريض", "البايسبس"], "image": "", "steps": ["أمسك العقلة بقبضة متجهة للأمام أعرض من الكتفين.", "اسحب جسمك للأعلى حتى يصل ذقنك فوق العقلة.", "انزل ببطء مع الحفاظ على التحكم."], "tips": "ابدأ بالنزول البطيء (السالب) إذا كانت العقلة صعبة.", "sets": "3 × 6-10", "video": "videos/pullup.mp4", "place": "both"}, {"id": "deadlift", "name": "الرفعة الميتة", "category": "back", "difficulty": "متقدم", "equipment": "بار وأوزان", "muscles": ["أسفل الظهر", "الأرداف", "الفخذ الخلفي"], "image": "", "steps": ["قف والبار فوق منتصف قدميك.", "انحنِ وأمسك البار مع إبقاء ظهرك مستقيماً.", "ارفع البار بدفع الأرض بقدميك حتى تقف منتصباً.", "أنزل البار ببطء للأرض."], "tips": "لا تقوس ظهرك أبداً، والوزن يبدأ من الرجلين.", "sets": "3 × 5", "video": "videos/deadlift.mp4", "place": "gym"}, {"id": "squat", "name": "القرفصاء", "category": "legs", "difficulty": "مبتدئ", "equipment": "بدون معدات", "muscles": ["الفخذ الأمامي", "الأرداف"], "image": "", "steps": ["قف بعرض الكتفين وأصابع القدمين موجهة للأمام تقريباً.", "اثنِ الركبتين وأرجع بالورك للخلف كأنك تجلس على كرسي.", "انزل حتى تصبح الفخذان موازيين للأرض تقريباً.", "ادفع بقدميك للعودة للوقوف."], "tips": "حافظ على ركبتيك باتجاه أصابع قدميك.", "sets": "4 × 12-15", "video": "videos/squat.mp4", "place": "both"}, {"id": "lunges", "name": "الطعنات الأمامية", "category": "legs", "difficulty": "مبتدئ", "equipment": "بدون معدات", "muscles": ["الأرداف", "الفخذ الأمامي"], "image": "", "steps": ["خذ خطوة كبيرة للأمام.", "أنزل ورككَ حتى تصبح الركبة الخلفية قريبة من الأرض.", "ادفع بالقدم الأمامية للعودة للوقوف وبدّل الرجلين."], "tips": "حافظ على استقامة صدرك وعدم انحناء الجذع للأمام.", "sets": "3 × 10 لكل رجل", "video": "videos/lunges.mp4", "place": "home"}, {"id": "overhead-press", "name": "ضغط الكتف بالبار", "category": "shoulders", "difficulty": "متوسط", "equipment": "بار أو دمبل", "muscles": ["الكتف الأمامي", "الكتف الجانبي", "الترايسبس"], "image": "", "steps": ["امسك البار عند مستوى الكتفين.", "ادفعه للأعلى فوق رأسك حتى تفرد الذراعين.", "أعده ببطء إلى مستوى الكتفين."], "tips": "شد البطن وابقَ عمودياً أثناء الرفع.", "sets": "3 × 8-10", "video": "videos/overhead-press.mp4", "place": "gym"}, {"id": "lateral-raise", "name": "رفرفة الكتف الجانبية", "category": "shoulders", "difficulty": "مبتدئ", "equipment": "دمبل", "muscles": ["الكتف الجانبي"], "image": "", "steps": ["امسك دمبل في كل يد بجانب جسمك.", "ارفع الذراعين جانباً حتى مستوى الكتفين.", "أنزل ببطء."], "tips": "استخدم وزناً خفيفاً وحافظ على ثني بسيط في المرفق.", "sets": "3 × 12-15", "video": "videos/lateral-raise.mp4", "place": "both"}, {"id": "bicep-curl", "name": "تمرين البايسبس", "category": "arms", "difficulty": "مبتدئ", "equipment": "دمبل", "muscles": ["البايسبس"], "image": "", "steps": ["امسك الدمبل بكفين للأعلى.", "اثنِ المرفقين ورفع الوزن نحو كتفك.", "أنزل ببطء للوضع الأصلي."], "tips": "ثبّت مرفقيك بجانب جسمك ولا تتأرجح.", "sets": "3 × 10-12", "video": "videos/bicep-curl.mp4", "place": "both"}, {"id": "tricep-dips", "name": "تمرين الترايسبس بالكرسي", "category": "arms", "difficulty": "مبتدئ", "equipment": "كرسي أو بنش", "muscles": ["الترايسبس"], "image": "", "steps": ["ضع يديك على حافة الكرسي خلفك.", "أنزل جسمك بثني المرفقين للخلف.", "ادفع للأعلى حتى تفرد ذراعيك."], "tips": "أبقِ ظهرك قريباً من الكرسي وكتفيك بعيدين عن أذنيك.", "sets": "3 × 10-12", "video": "videos/tricep-dips.mp4", "place": "home"}, {"id": "plank", "name": "البلانك", "category": "core", "difficulty": "مبتدئ", "equipment": "بدون معدات", "muscles": ["عضلات البطن", "عضلات الجذع"], "image": "", "steps": ["ضع ساعديك على الأرض والمرفقين تحت الكتفين.", "ارفع جسمك على أصابع القدمين مع استقامة الجسم.", "استمر في الوضعية مع شد البطن."], "tips": "لا تترك وركيك ينزلان أو يرتفعان.", "sets": "3 × 30-60 ثانية", "video": "videos/plank.mp4", "place": "home"}, {"id": "crunches", "name": "تمرين البطن (كرنش)", "category": "core", "difficulty": "مبتدئ", "equipment": "بدون معدات", "muscles": ["عضلات البطن"], "image": "", "steps": ["استلقِ على ظهرك وثنِ ركبتيك.", "ارفع كتفيك عن الأرض بتقلص البطن.", "أنزل ببطء."], "tips": "لا تشد رقبتك بيديك.", "sets": "3 × 15-20", "video": "videos/crunches.mp4", "place": "home"}, {"id": "jumping-jacks", "name": "الجامبينغ جاكس", "category": "cardio", "difficulty": "مبتدئ", "equipment": "بدون معدات", "muscles": ["الجسم كامل"], "image": "", "steps": ["قف بقدمين متجاورتين وذراعين بجانب الجسم.", "اقفز وافتح الرجلين ورفع الذراعين فوق الرأس.", "اقفز مرة أخرى للعودة للوضع الأصلي."], "tips": "حافظ على إيقاع ثابت وتنفس بانتظام.", "sets": "3 × 45 ثانية", "video": "videos/jumping-jacks.mp4", "place": "home"}, {"id": "burpees", "name": "البيربيز", "category": "cardio", "difficulty": "متقدم", "equipment": "بدون معدات", "muscles": ["الجسم كامل"], "image": "", "steps": ["انزل إلى وضع القرفصاء وضع يديك على الأرض.", "ارجع بقدميك للخلف إلى وضع الضغط.", "أعد قدميك للأمام وانهض مع قفزة."], "tips": "ابدأ ببطء وركز على الشكل قبل السرعة.", "sets": "3 × 8-12", "video": "videos/burpees.mp4", "place": "home"}, {"id": "leg-press", "name": "ضغط الأرجل (ليج برس)", "category": "legs", "difficulty": "متوسط", "place": "gym", "equipment": "جهاز ليج برس", "muscles": ["الفخذ الأمامي", "الأرداف"], "steps": ["اجلس على الجهاز وضع قدميك على المنصة بعرض الكتفين.", "أنزل المنصة ببطء حتى تصل الركبتان قرب صدرك.", "ادفع المنصة للأعلى دون قفل الركبتين تماماً."], "tips": "لا ترفع الحوض عن المقعد أثناء النزول.", "sets": "4 × 10-12", "image": "", "video": "videos/leg-press.mp4"}, {"id": "lat-pulldown", "name": "سحب الكابل للظهر", "category": "back", "difficulty": "مبتدئ", "place": "gym", "equipment": "جهاز كابل", "muscles": ["الظهر العريض", "البايسبس"], "steps": ["اجلس وامسك البار بقبضة عريضة.", "اسحب البار نحو أعلى صدرك مع إبقاء ظهرك مستقيماً.", "عد ببطء مع تمديد الذراعين."], "tips": "فكّر بسحب المرفقين للأسفل وليس بالكتفين.", "sets": "3 × 10-12", "image": "", "video": "videos/lat-pulldown.mp4"}, {"id": "cable-row", "name": "السحب الأفقي بالكابل", "category": "back", "difficulty": "مبتدئ", "place": "gym", "equipment": "جهاز كابل", "muscles": ["منتصف الظهر", "البايسبس"], "steps": ["اجلس واضع قدميك على الحامل.", "اسحب المقبض نحو بطنك مع ضم لوحي الكتف.", "ارجع ببطء دون ما تميل بجذعك."], "tips": "حافظ على ظهرك مستقيماً طول الحركة.", "sets": "3 × 10-12", "image": "", "video": "videos/cable-row.mp4"}, {"id": "cable-fly", "name": "فتح الصدر بالكابل", "category": "chest", "difficulty": "متوسط", "place": "gym", "equipment": "جهاز كابل", "muscles": ["الصدر"], "steps": ["قف بين الكابلين وامسك المقبضين.", "اضم يديك أمامك بقوس واسع مع ثني بسيط في المرفقين.", "ارجع ببطء لتحس بتمدد الصدر."], "tips": "ثبّت ثني المرفق طول الحركة.", "sets": "3 × 12-15", "image": "", "video": "videos/cable-fly.mp4"}, {"id": "leg-curl", "name": "ثني الفخذ الخلفي", "category": "legs", "difficulty": "مبتدئ", "place": "gym", "equipment": "جهاز ثني الفخذ", "muscles": ["الفخذ الخلفي"], "steps": ["اجلس أو استلقِ على الجهاز حسب نوعه.", "اثنِ ركبتيك لسحب الوزن نحو الأرداف.", "ارجع ببطء للوضع الأصلي."], "tips": "لا ترفع حوضك عن الجهاز.", "sets": "3 × 12", "image": "", "video": "videos/leg-curl.mp4"}, {"id": "hip-thrust", "name": "رفعة الحوض (هيب ثرست)", "category": "legs", "difficulty": "متوسط", "place": "both", "equipment": "بنش أو كرسي", "muscles": ["الأرداف", "الفخذ الخلفي"], "steps": ["اجلس على الأرض وظهرك مستند على بنش أو كرسي.", "ضع وزناً على حوضك إن وُجد.", "ارفع حوضك للأعلى حتى يصير جسمك خطاً مستقيماً من الكتف للركبة.", "أنزل ببطء."], "tips": "اضغط الأرداف في أعلى الحركة لمدة ثانية.", "sets": "3 × 12", "image": "", "video": "videos/hip-thrust.mp4"}, {"id": "glute-bridge", "name": "جسر الأرداف", "category": "legs", "difficulty": "مبتدئ", "place": "home", "equipment": "بدون معدات", "muscles": ["الأرداف", "الفخذ الخلفي"], "steps": ["استلقِ على ظهرك وثنِ ركبتيك وقدماك على الأرض.", "ارفع حوضك للأعلى بشد الأرداف.", "أنزل ببطء."], "tips": "لا تقوس ظهرك، والحركة من الأرداف.", "sets": "3 × 15", "image": "", "video": "videos/glute-bridge.mp4"}, {"id": "pike-pushup", "name": "ضغط الكتف في البيت (بايك)", "category": "shoulders", "difficulty": "متوسط", "place": "home", "equipment": "بدون معدات", "muscles": ["الكتف الأمامي", "الترايسبس"], "steps": ["ابدأ بوضعية الضغط وارفع حوضك لتشكل حرف V مقلوب.", "أنزل رأسك نحو الأرض بثني المرفقين.", "ادفع للأعلى."], "tips": "كلما نزلت أقرب للأرض، زادت الصعوبة.", "sets": "3 × 8-10", "image": "", "video": "videos/pike-pushup.mp4"}, {"id": "mountain-climbers", "name": "متسلق الجبال", "category": "cardio", "difficulty": "متوسط", "place": "home", "equipment": "بدون معدات", "muscles": ["البطن", "الجسم كامل"], "steps": ["ابدأ بوضعية الضغط مع استقامة الجسم.", "اسحب ركبة نحو صدرك بالتناوب بسرعة.", "استمر بإيقاع ثابت."], "tips": "ثبّت كتفيك فوق يديك.", "sets": "3 × 30-45 ثانية", "image": "", "video": "videos/mountain-climbers.mp4"}, {"id": "treadmill", "name": "الجري على التريدمل", "category": "cardio", "difficulty": "مبتدئ", "place": "gym", "equipment": "تريدمل", "muscles": ["القلب", "الساقين"], "steps": ["ابدأ بالمشي 5 دقائق للإحماء.", "ارفع السرعة إلى جري خفيف.", "اختم بالمشي 5 دقائق للتهدئة."], "tips": "ابدأ بوقت قصير وزده تدريجياً.", "sets": "20-30 دقيقة", "image": "", "video": "videos/treadmill.mp4"}, {"id": "cable-crunch", "name": "كرنش البطن بالكابل", "category": "core", "difficulty": "متوسط", "place": "gym", "equipment": "جهاز كابل", "muscles": ["عضلات البطن"], "steps": ["اركع أمام الكابل وامسك الحبل فوق رأسك.", "اثنِ جذعك نحو الأرض بشد البطن.", "ارجع ببطء."], "tips": "الحركة من البطن وليس من الذراعين.", "sets": "3 × 12-15", "image": "", "video": "videos/cable-crunch.mp4"}]},{"plans": [{"id": "beginner", "name": "خطة المبتدئين", "duration": "4 أسابيع", "frequency": "3 أيام في الأسبوع", "description": "برنامج متدرج يعلّمك الأساسيات ويبني لياقتك دون إصابات.", "exercises": ["squat", "pushup", "lunges", "plank", "crunches", "jumping-jacks"], "place": "both"}, {"id": "strength", "name": "خطة القوة", "duration": "8 أسابيع", "frequency": "4 أيام في الأسبوع", "description": "تركيز على زيادة القوة العضلية باستخدام الأوزان الثقيلة.", "exercises": ["bench-press", "deadlift", "squat", "pullup", "overhead-press", "bicep-curl", "tricep-dips"], "place": "both"}, {"id": "fatburn", "name": "خطة حرق الدهون", "duration": "6 أسابيع", "frequency": "5 أيام في الأسبوع", "description": "مزيج من تمارين الكارديو والمقاومة لحرق أعلى للسعرات.", "exercises": ["jumping-jacks", "burpees", "squat", "lunges", "plank", "pushup"], "place": "both"}, {"id": "home", "name": "خطة البيت الكاملة", "duration": "6 أسابيع", "frequency": "4 أيام في الأسبوع", "place": "home", "description": "تمارين بدون معدات تغطي الجسم كله، تقدر تسويها في بيتك.", "exercises": ["pushup", "pike-pushup", "squat", "lunges", "glute-bridge", "tricep-dips", "plank", "mountain-climbers", "jumping-jacks"]}, {"id": "gym", "name": "خطة النادي الكاملة", "duration": "8 أسابيع", "frequency": "4 أيام في الأسبوع", "place": "gym", "description": "برنامج متكامل بأجهزة النادي يغطي كل عضلات الجسم.", "exercises": ["bench-press", "cable-fly", "lat-pulldown", "cable-row", "leg-press", "leg-curl", "overhead-press", "cable-crunch", "treadmill"]}]}];</script>
+<script>
+// لياقتي - منطق الموقع
+// كل الإعدادات تأتي من config.json، والتمارين من data/exercises.json، والخطط من data/plans.json
+
+(async function () {
+  const [config, data, plansData] = window.SITE_DATA;
+
+  applyConfig(config);
+  applySections(config.sections);
+
+  const state = { place: '', category: '', difficulty: '', search: '' };
+  const placeNames = { home: 'البيت', gym: 'النادي', both: 'البيت والنادي' };
+  const placeFilter = document.getElementById('place-filter');
+  const exercises = data.exercises;
+  const categories = data.categories;
+
+  renderPlaceCards();
+  renderCategoryCards();
+  renderChips();
+  renderExercises();
+  renderPlans();
+
+  // ----- الإعدادات -----
+  function applyConfig(cfg) {
+    const root = document.documentElement;
+    const t = cfg.theme || {};
+    Object.entries({
+      '--primary': t.primary,
+      '--primary-dark': t.primary_dark,
+      '--accent': t.accent,
+      '--background': t.background,
+      '--surface': t.surface,
+      '--text': t.text,
+      '--muted': t.muted,
+      '--radius': t.radius,
+      '--font': t.font_family
+    }).forEach(([k, v]) => { if (v) root.style.setProperty(k, v); });
+
+    const s = cfg.site || {};
+    document.title = `${s.name} | ${s.tagline}`;
+    root.lang = s.language || 'ar';
+    root.dir = s.direction || 'rtl';
+
+    setText('logo', s.name);
+    setText('hero-title', s.name);
+    setText('hero-tagline', s.tagline);
+    setText('price-value', s.price);
+    setText('price-currency', s.currency);
+    setText('footer-text', s.footer_text);
+
+    const buy = document.getElementById('buy-btn');
+    buy.textContent = s.buy_button_text || buy.textContent;
+    buy.href = s.buy_button_url || '#';
+
+    const mail = document.getElementById('contact-email');
+    mail.textContent = s.contact_email;
+    mail.href = `mailto:${s.contact_email}`;
+
+    if (cfg.hero_image && false) {
+      const hero = document.getElementById('hero');
+      const img = new Image();
+      img.onload = () => {
+        hero.style.backgroundImage =
+          `linear-gradient(rgba(11,13,18,.75), rgba(11,13,18,.9)), url('${cfg.hero_image}')`;
+        hero.style.backgroundSize = 'cover';
+        hero.style.backgroundPosition = 'center';
+      };
+      img.src = cfg.hero_image;
+    }
+  }
+
+  function applySections(sections = {}) {
+    Object.entries(sections).forEach(([key, on]) => {
+      const el = document.getElementById(key);
+      if (el && on === false) el.hidden = true;
+    });
+    // إخفاء روابط القسم المخفي من القائمة
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      const id = a.getAttribute('href').slice(1);
+      if (sections[id] === false) a.hidden = true;
+    });
+  }
+
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el && value !== undefined) el.textContent = value;
+  }
+
+  // ----- الأماكن -----
+  function renderPlaceCards() {
+    document.querySelectorAll('.place-card').forEach(card => {
+      card.addEventListener('click', () => {
+        state.place = card.dataset.place;
+        placeFilter.value = state.place;
+        renderExercises();
+        document.getElementById('exercises').scrollIntoView();
+      });
+    });
+  }
+
+  placeFilter.addEventListener('change', e => {
+    state.place = e.target.value;
+    renderExercises();
+  });
+
+  // ----- الفئات -----
+  function renderCategoryCards() {
+    const grid = document.getElementById('categories-grid');
+    grid.innerHTML = categories.map(c => {
+      const count = exercises.filter(e => e.category === c.id).length;
+      return `
+        <div class="category-card" data-cat="${c.id}">
+          <span class="icon">${c.icon}</span>
+          <h3>${c.name}</h3>
+          <small>${count} تمرين</small>
+        </div>`;
+    }).join('');
+
+    grid.querySelectorAll('.category-card').forEach(card => {
+      card.addEventListener('click', () => {
+        state.category = card.dataset.cat;
+        renderChips();
+        renderExercises();
+        document.getElementById('exercises').scrollIntoView();
+      });
+    });
+  }
+
+  function renderChips() {
+    const box = document.getElementById('category-chips');
+    const all = [{ id: '', name: 'الكل' }, ...categories];
+    box.innerHTML = all.map(c =>
+      `<button class="chip ${state.category === c.id ? 'active' : ''}" data-id="${c.id}">${c.name}</button>`
+    ).join('');
+    box.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.category = btn.dataset.id;
+        renderChips();
+        renderExercises();
+      });
+    });
+  }
+
+  // ----- التمارين -----
+  function filteredExercises() {
+    const q = state.search.trim().toLowerCase();
+    return exercises.filter(e =>
+      (!state.place || e.place === state.place) &&
+      (!state.category || e.category === state.category) &&
+      (!state.difficulty || e.difficulty === state.difficulty) &&
+      (!q || e.name.toLowerCase().includes(q) || (e.muscles || []).some(m => m.includes(q)))
+    );
+  }
+
+  function renderExercises() {
+    const list = filteredExercises();
+    const grid = document.getElementById('exercises-grid');
+    document.getElementById('empty-state').hidden = list.length > 0;
+
+    grid.innerHTML = list.map(e => {
+      const cat = categories.find(c => c.id === e.category);
+      const thumb = e.image
+        ? `<img src="${e.image}" alt="${e.name}">`
+        : (cat ? cat.icon : '🏋️');
+      return `
+        <article class="exercise-card" data-id="${e.id}">
+          <div class="exercise-thumb">${thumb}</div>
+          <div class="exercise-body">
+            <h3>${e.name}</h3>
+            <small>${cat ? cat.name : ''}</small>
+            <div class="meta">
+              <span class="tag place-${e.place}">${placeNames[e.place]}</span>
+              <span class="tag diff-${e.difficulty}">${e.difficulty}</span>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+
+    grid.querySelectorAll('.exercise-card').forEach(card => {
+      card.addEventListener('click', () => openExercise(card.dataset.id));
+    });
+  }
+
+  document.getElementById('search').addEventListener('input', e => {
+    state.search = e.target.value;
+    renderExercises();
+  });
+  document.getElementById('difficulty-filter').addEventListener('change', e => {
+    state.difficulty = e.target.value;
+    renderExercises();
+  });
+
+  // ----- نافذة التمرين -----
+  const modal = document.getElementById('modal');
+  const modalContent = document.getElementById('modal-content');
+  let demoRaf = null;
+
+  // ----- الفيديو التوضيحي (رسم مبسط متحرك) -----
+  const J = (h, sh, el, ha, hi, kn, ft) => ({ h, sh, el, ha, hi, kn, ft });
+  const TEMPLATES = {
+    push: [
+      J([70,120],[95,130],[95,190],[95,250],[170,185],[215,218],[260,250]),
+      J([70,190],[95,200],[120,235],[95,250],[170,223],[215,236],[260,250])
+    ],
+    squat: [
+      J([150,50],[150,95],[185,120],[210,120],[150,160],[170,225],[175,280]),
+      J([135,90],[140,130],[180,140],[205,140],[120,205],[180,225],[185,280])
+    ],
+    pull: [
+      J([150,50],[150,80],[118,75],[150,40],[150,205],[150,250],[150,285]),
+      J([150,105],[150,135],[118,120],[150,40],[150,205],[150,250],[150,285])
+    ],
+    curl: [
+      J([150,50],[150,95],[150,150],[178,100],[150,170],[150,230],[150,280]),
+      J([150,50],[150,95],[150,150],[150,205],[150,170],[150,230],[150,280])
+    ],
+    core: [
+      J([90,215],[120,205],[120,215],[90,205],[200,240],[240,200],[275,240]),
+      J([80,240],[110,240],[120,215],[70,215],[200,240],[240,200],[275,240])
+    ],
+    cardio: [
+      J([150,40],[150,85],[120,125],[95,120],[150,165],[125,220],[110,280]),
+      J([150,40],[150,85],[120,70],[130,25],[150,165],[175,220],[190,280])
+    ]
+  };
+  const TEMPLATE_OF = {
+    'pushup':'push','bench-press':'push','cable-fly':'push','overhead-press':'push','lateral-raise':'push',
+    'tricep-dips':'push','pike-pushup':'push',
+    'pullup':'pull','lat-pulldown':'pull','cable-row':'pull',
+    'squat':'squat','lunges':'squat','leg-press':'squat','hip-thrust':'squat','glute-bridge':'squat',
+    'leg-curl':'squat','deadlift':'squat',
+    'bicep-curl':'curl',
+    'plank':'core','crunches':'core','cable-crunch':'core','mountain-climbers':'core',
+    'jumping-jacks':'cardio','burpees':'cardio','treadmill':'cardio'
+  };
+
+  function lerpPose(a, b, t) {
+    const out = {};
+    Object.keys(a).forEach(k => {
+      out[k] = [a[k][0] + (b[k][0] - a[k][0]) * t, a[k][1] + (b[k][1] - a[k][1]) * t];
+    });
+    return out;
+  }
+
+  function drawPose(p) {
+    const seg = (x, y) => `<line x1="${x[0]}" y1="${x[1]}" x2="${y[0]}" y2="${y[1]}" style="stroke:var(--primary)" stroke-width="10" stroke-linecap="round"/>`;
+    return `<line x1="20" y1="290" x2="280" y2="290" style="stroke:rgba(255,255,255,.15)" stroke-width="3"/>`
+      + seg(p.sh, p.el) + seg(p.el, p.ha) + seg(p.sh, p.hi) + seg(p.hi, p.kn) + seg(p.kn, p.ft)
+      + `<circle cx="${p.h[0]}" cy="${p.h[1]}" r="16" style="fill:var(--text)"/>`;
+  }
+
+  function stopDemo() {
+    if (demoRaf) cancelAnimationFrame(demoRaf);
+    demoRaf = null;
+  }
+
+  function startDemo(svg, name) {
+    stopDemo();
+    const [A, B] = TEMPLATES[name] || TEMPLATES.squat;
+    const T = 2400;
+    let start = null;
+    const frame = ts => {
+      if (start === null) start = ts;
+      const x = ((ts - start) % T) / T;
+      const k = 0.5 - 0.5 * Math.cos(2 * Math.PI * x);
+      svg.innerHTML = drawPose(lerpPose(A, B, k));
+      demoRaf = requestAnimationFrame(frame);
+    };
+    demoRaf = requestAnimationFrame(frame);
+  }
+
+  function isMember() {
+    try { return localStorage.getItem('members_code') === (config.members || {}).access_code; }
+    catch (_) { return false; }
+  }
+
+  function demoSection(e) {
+    const m = config.members || {};
+    const locked = m.enabled !== false && !isMember();
+    const body = locked
+      ? `<div class="demo-lock">
+           <p>${m.locked_message || 'الفيديو متاح للمشتركين فقط'}</p>
+           <div class="demo-form">
+             <input id="demo-code" class="input" placeholder="كود الاشتراك">
+             <button class="btn btn-primary" id="demo-unlock">فتح</button>
+           </div>
+           <small id="demo-err"></small>
+         </div>`
+      : (e.video
+          ? `<video class="demo-video" src="${e.video}" controls playsinline preload="metadata"></video>`
+          : `<svg id="demo-svg" class="demo-svg" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet"></svg>`);
+    return `<h4>الفيديو التوضيحي</h4><div class="demo">${body}</div><small class="demo-note">رسم توضيحي مبسط للحركة</small>`;
+  }
+
+  function bindDemo(e) {
+    const unlock = document.getElementById('demo-unlock');
+    if (unlock) {
+      unlock.addEventListener('click', () => {
+        const v = document.getElementById('demo-code').value.trim();
+        if (v === (config.members || {}).access_code) {
+          try { localStorage.setItem('members_code', v); } catch (_) {}
+          openExercise(e.id);
+        } else {
+          document.getElementById('demo-err').textContent = 'الكود غير صحيح';
+        }
+      });
+    }
+    const svg = document.getElementById('demo-svg');
+    if (svg) startDemo(svg, TEMPLATE_OF[e.id] || 'squat');
+  }
+
+  function isLocked() {
+    const m = config.members || {};
+    return m.enabled !== false && !isMember();
+  }
+
+  function paywallHTML(e) {
+    const s = config.site || {};
+    const m = config.members || {};
+    return `
+      <button class="modal-close" data-close aria-label="إغلاق">✕</button>
+      <div class="paywall">
+        <span class="paywall-icon">🔒</span>
+        <h2>${e.name}</h2>
+        <p class="paywall-msg">${m.locked_message || 'هذا التمرين متاح للمشتركين فقط'}</p>
+        <div class="paywall-price"><strong>${s.price}</strong> <small>${s.currency}</small></div>
+        <a class="btn btn-primary btn-block" href="${s.buy_button_url || '#'}" target="_blank" rel="noopener">${s.buy_button_text || 'اشترك الآن'}</a>
+        <details class="paywall-code">
+          <summary>عندي كود اشتراك</summary>
+          <div class="demo-form">
+            <input id="demo-code" class="input" placeholder="كود الاشتراك">
+            <button class="btn btn-ghost" id="demo-unlock">فتح</button>
+          </div>
+          <small id="demo-err"></small>
+        </details>
+      </div>`;
+  }
+
+  function openExercise(id) {
+    const e = exercises.find(x => x.id === id);
+    if (!e) return;
+    if (isLocked()) {
+      modalContent.innerHTML = paywallHTML(e);
+      const btn = document.getElementById('demo-unlock');
+      btn.addEventListener('click', () => {
+        const v = document.getElementById('demo-code').value.trim();
+        if (v === (config.members || {}).access_code) {
+          try { localStorage.setItem('members_code', v); } catch (_) {}
+          openExercise(e.id);
+        } else {
+          document.getElementById('demo-err').textContent = 'الكود غير صحيح';
+        }
+      });
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      return;
+    }
+    const cat = categories.find(c => c.id === e.category);
+    modalContent.innerHTML = `
+      <button class="modal-close" data-close aria-label="إغلاق">✕</button>
+      <h2>${e.name}</h2>
+      <div class="meta">
+        <span class="tag">${cat ? cat.name : ''}</span>
+        <span class="tag place-${e.place}">${placeNames[e.place]}</span>
+        <span class="tag diff-${e.difficulty}">${e.difficulty}</span>
+        <span class="tag">${e.equipment}</span>
+      </div>
+      <p class="sets" style="margin-top:14px">المجموعات: ${e.sets}</p>
+      <h4>العضلات المستهدفة</h4>
+      <p>${(e.muscles || []).join('، ')}</p>
+      <h4>طريقة الأداء</h4>
+      <ol>${(e.steps || []).map(s => `<li>${s}</li>`).join('')}</ol>
+      ${e.tips ? `<div class="tip"><strong>نصيحة:</strong> ${e.tips}</div>` : ''}
+    `;
+    modalContent.insertAdjacentHTML('beforeend', demoSection(e));
+    bindDemo(e);
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modalContent.querySelector('[data-close]').focus();
+  }
+
+  function closeModal() {
+    stopDemo();
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  modal.addEventListener('click', e => {
+    if (e.target.hasAttribute('data-close')) closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  // ----- الخطط -----
+  function renderPlans() {
+    const grid = document.getElementById('plans-grid');
+    grid.innerHTML = plansData.plans.map(p => {
+      const names = p.exercises
+        .map(id => exercises.find(e => e.id === id))
+        .filter(Boolean)
+        .map(e => `<li>${e.name}</li>`)
+        .join('');
+      return `
+        <div class="plan-card">
+          <h3>${p.name}</h3>
+          <div class="meta">
+            <span class="tag">${p.duration}</span>
+            <span class="tag">${p.frequency}</span>
+            ${p.place ? `<span class="tag place-${p.place}">${placeNames[p.place]}</span>` : ''}
+          </div>
+          <p style="margin-top:14px">${p.description}</p>
+          <strong>التمارين:</strong>
+          <ul>${names}</ul>
+        </div>`;
+    }).join('');
+  }
+})();
+
+</script>
+</body>
+</html>
